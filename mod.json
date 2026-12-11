@@ -1,0 +1,27 @@
+{
+    "geode": "4.7.0",
+    "gd": {
+        "win": "*",
+        "android": "*",
+        "mac": "*",
+        "ios": "*"
+    },
+    "id": "tu-usuario.click-on-frames",
+    "name": "Click on Frames",
+    "version": "v0.1.0-alpha",
+    "developer": "TuNombre",
+    "description": "Input precision between frames (alpha). Physics bypass experimental on Windows only.",
+    "settings": {
+        "enable-cbf": {
+            "name": "Enable Click on Frames",
+            "type": "bool",
+            "default": true
+        },
+        "enable-physics-bypass": {
+            "name": "Enable Physics Bypass (Windows only)",
+            "description": "Replaces smoothed delta with actual delta. May alter physics. Ignored on non-Windows platforms.",
+            "type": "bool",
+            "default": false
+        }
+    }
+}
