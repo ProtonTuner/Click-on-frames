@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1
+
+- Add a detailed in-game description of the input, physics, VSync, and developer overlay features.
+
 ## 1.0.0
 
 - Added immediate keyboard and mouse button handling.
