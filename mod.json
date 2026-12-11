@@ -6,11 +6,11 @@
         "mac": "*",
         "ios": "*"
     },
-    "id": "tu-usuario.click-on-frames",
+    "id": "teto.click-on-frames",
     "name": "Click on Frames",
-    "version": "v0.1.1-alpha",
-    "developer": "TuNombre",
-    "description": "Input precision between frames with optional VSync and frame pacing controls.",
+    "version": "1.0.0",
+    "developer": "Teto",
+    "description": "Responsive inputs, high-rate physics simulation, and frame-pacing controls for Geometry Dash.",
     "settings": {
         "enable-cbf": {
             "name": "Enable Click on Frames",
@@ -18,15 +18,21 @@
             "type": "bool",
             "default": true
         },
+        "input-dev-mode": {
+            "name": "Input Dev Mode",
+            "description": "Shows the physics frame, held logical button IDs for both players, and the latest eight press/release events in an in-game overlay.",
+            "type": "bool",
+            "default": false
+        },
         "enable-high-rate-physics": {
-            "name": "High-Rate Physics Simulation (Experimental)",
-            "description": "Substeps the full gameplay update to reduce low-refresh physics differences. Disabled automatically while Windows Physics Bypass is enabled.",
+            "name": "High-Rate Physics Simulation",
+            "description": "Substeps gameplay updates at the selected rate to reduce low-refresh physics differences. Disable for native game updates; Windows Physics Bypass takes priority.",
             "type": "bool",
             "default": true
         },
         "physics-rate": {
             "name": "Physics Simulation Rate",
-            "description": "Maximum physics step rate; uses smaller gameplay updates when rendering below this rate.",
+            "description": "Physics substep target. Common 60 Hz rendering uses two, four, or six simulation steps per frame.",
             "type": "int",
             "default": 120,
             "min": 120,
@@ -43,7 +49,7 @@
             "default": false
         },
         "custom-vsync": {
-            "name": "Custom Frame Pacing (Experimental)",
+            "name": "Custom Frame Pacing",
             "description": "Sets the engine frame interval to the target FPS. Disabling restores a 60 FPS interval; monitor or driver VSync is unchanged.",
             "type": "bool",
             "default": false

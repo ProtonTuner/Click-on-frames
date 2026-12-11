@@ -1,31 +1,38 @@
-![Click on Frames icon](logo.png)
-
 # Click on Frames
 
-A Geode mod for Geometry Dash inspired by **Click Between Frames (CBF)**.
+![Click on Frames icon](logo.png)
 
-This mod is currently under development and aims to experiment with input precision by registering clicks between visual frames, allowing for more accurate in-game responsiveness.
+Click on Frames is a Geode mod for Geometry Dash focused on responsive input and
+consistent gameplay simulation across display refresh rates.
 
-Keyboard and mouse input use the same immediate game input handler. Experimental high-rate physics simulation substeps full gameplay updates at a selectable 120, 240, or 360 Hz target when the rendered update rate is lower. It is enabled by default at 120 Hz and is paused while Windows Physics Bypass is enabled.
+## Features
 
-## 🚧 Project Status
+- Applies keyboard and mouse button events directly to the player from the game
+  input handler.
+- Substeps gameplay updates at a selectable 120, 240, or 360 Hz target. At 60 Hz
+  rendering, these settings use two, four, or six simulation steps per frame.
+- Optional display VSync on Windows and macOS. Mobile presentation sync remains
+  managed by the operating system.
+- Optional frame pacing and a Windows-only physics bypass.
+- An in-game input developer overlay showing physics frames, held logical button
+  IDs for both players, and the latest eight press/release events.
 
-The mod is in a very early stage of development. The goal is to learn and experiment with Geode’s input hooks, so functionality will expand gradually.
+The high-rate simulation is enabled by default at 120 Hz. Disable it to use the
+game's native update behavior. Timing-sensitive levels may behave differently
+with substepping; test the settings that suit your setup.
 
-## 🛠️ Building
+## Installation
 
-The mod is built automatically using **GitHub Actions**. Each time a change is pushed to the repository, a `.geode` file is generated, which can be downloaded from the **Actions** tab (under the "Artifacts" section).
+Download the `.geode` file for your platform from the
+[latest release](https://github.com/ProtonTuner/Click-on-frames/releases/latest),
+then install it through Geode.
 
-## 📦 Installation
+## Build verification
 
-1. Download the `.geode` file from the Actions tab.
-2. Place it in your Geode mods folder.
-3. Open Geometry Dash and enjoy!
+GitHub Actions builds Windows and Android64 packages. The release includes the
+verified platform packages.
 
-## 👤 Author
+## Credits
 
-- **YourUsername** (replace with your GitHub username)
-
-## 🙏 Credits
-
-- Inspired by the original mod [Click Between Frames](https://github.com/theyareonit/Click-Between-Frames) by theyareonit.
+This project is independently implemented and inspired by the input-timing
+approach of [Click Between Frames](https://github.com/theyareonit/Click-Between-Frames).
