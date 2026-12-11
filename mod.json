@@ -6,27 +6,67 @@
         "mac": "*",
         "ios": "*"
     },
-    "id": "tu-usuario.click-on-frames",
+    "id": "teto.click-on-frames",
     "name": "Click on Frames",
-    "version": "v0.1.1-alpha",
-    "developer": "TuNombre",
-    "description": "Input precision between frames. Includes custom VSync and Physics Bypass.",
+    "version": "1.0.0",
+    "developer": "Teto",
+    "description": "Responsive inputs, high-rate physics simulation, and frame-pacing controls for Geometry Dash.",
     "settings": {
         "enable-cbf": {
             "name": "Enable Click on Frames",
+            "description": "Applies keyboard and mouse button state as soon as the game input handler receives it, avoiding an extra player-update delay.",
             "type": "bool",
             "default": true
         },
+        "input-dev-mode": {
+            "name": "Input Dev Mode",
+            "description": "Shows the physics frame, held logical button IDs for both players, and the latest eight press/release events in an in-game overlay.",
+            "type": "bool",
+            "default": false
+        },
+        "enable-high-rate-physics": {
+            "name": "High-Rate Physics Simulation",
+            "description": "Substeps gameplay updates at the selected rate to reduce low-refresh physics differences. Disable for native game updates; Windows Physics Bypass takes priority.",
+            "type": "bool",
+            "default": true
+        },
+        "physics-rate": {
+            "name": "Physics Simulation Rate",
+            "description": "Physics substep target. Common 60 Hz rendering uses two, four, or six simulation steps per frame.",
+            "type": "int",
+            "default": 120,
+            "min": 120,
+            "max": 360,
+            "control": {
+                "slider": true,
+                "slider-step": 120
+            }
+        },
         "enable-physics-bypass": {
             "name": "Enable Physics Bypass (Windows only)",
+            "description": "Uses the actual frame delta. This takes priority over high-rate physics simulation.",
             "type": "bool",
             "default": false
         },
         "custom-vsync": {
-            "name": "Custom VSync (Experimental)",
-            "description": "Overrides the game's native VSync to reduce input lag.",
+            "name": "Custom Frame Pacing",
+            "description": "Sets the engine frame interval to the target FPS. Disabling restores a 60 FPS interval; monitor or driver VSync is unchanged.",
+            "type": "bool",
+            "default": false
+        },
+        "enable-vsync": {
+            "name": "Enable VSync",
+            "description": "Synchronizes presentation to the display to reduce tearing. Supported on Windows and macOS; mobile VSync is managed by the operating system.",
             "type": "bool",
             "default": true
+        },
+        "target-fps": {
+            "name": "Target FPS",
+            "description": "Frame rate used when custom frame pacing is enabled; VSync may cap the effective rate to the display refresh.",
+            "type": "int",
+            "default": 240,
+            "min": 30,
+            "max": 360
         }
     }
 }
