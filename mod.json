@@ -1,5 +1,5 @@
 {
-    "geode": "6.1.0",
+    "geode": "4.7.0",
     "gd": {
         "win": "*",
         "android": "*",
@@ -8,9 +8,9 @@
     },
     "id": "tu-usuario.click-on-frames",
     "name": "Click on Frames",
-    "version": "v0.1.0-alpha",
+    "version": "v0.1.1-alpha",
     "developer": "TuNombre",
-    "description": "Input precision between frames (alpha). Physics bypass experimental on Windows only.",
+    "description": "Input precision between frames. Includes custom VSync and Physics Bypass.",
     "settings": {
         "enable-cbf": {
             "name": "Enable Click on Frames",
@@ -19,9 +19,14 @@
         },
         "enable-physics-bypass": {
             "name": "Enable Physics Bypass (Windows only)",
-            "description": "Replaces smoothed delta with actual delta. May alter physics. Ignored on non-Windows platforms.",
             "type": "bool",
             "default": false
+        },
+        "custom-vsync": {
+            "name": "Custom VSync (Experimental)",
+            "description": "Overrides the game's native VSync to reduce input lag.",
+            "type": "bool",
+            "default": true
         }
     }
 }
