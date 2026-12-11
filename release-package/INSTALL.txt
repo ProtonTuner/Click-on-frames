@@ -3,8 +3,8 @@ Click on Frames v1.0.1
 This package contains builds for Windows and Android 64-bit. Install only the
 file that matches your device:
 
-- Windows: windows/teto.click-on-frames.geode
-- Android 64-bit: android64/teto.click-on-frames.geode
+- Windows: windows/teto.click-on-frames-windows.geode
+- Android 64-bit: android64/teto.click-on-frames-android64.geode
 
 Extract this outer .zip first; do not select the .zip itself in Geode. Install
 the selected .geode file using Geode's mod installer, or copy it to
