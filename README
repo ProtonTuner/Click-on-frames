@@ -1,0 +1,27 @@
+# Click on Frames
+
+A Geode mod for Geometry Dash inspired by **Click Between Frames (CBF)**.
+
+This mod is currently under development and aims to experiment with input precision by registering clicks between visual frames, allowing for more accurate in-game responsiveness.
+
+## 🚧 Project Status
+
+The mod is in a very early stage of development. The goal is to learn and experiment with Geode’s input hooks, so functionality will expand gradually.
+
+## 🛠️ Building
+
+The mod is built automatically using **GitHub Actions**. Each time a change is pushed to the repository, a `.geode` file is generated, which can be downloaded from the **Actions** tab (under the "Artifacts" section).
+
+## 📦 Installation
+
+1. Download the `.geode` file from the Actions tab.
+2. Place it in your Geode mods folder.
+3. Open Geometry Dash and enjoy!
+
+## 👤 Author
+
+- **YourUsername** (replace with your GitHub username)
+
+## 🙏 Credits
+
+- Inspired by the original mod [Click Between Frames](https://github.com/theyareonit/Click-Between-Frames) by theyareonit.
