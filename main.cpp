@@ -210,13 +210,13 @@ class $modify(MyGJBaseGameLayer, GJBaseGameLayer) {
 
     float getModifiedDelta(float dt) {
         float original = GJBaseGameLayer::getModifiedDelta(dt);
-        
-        #ifdef GEODE_IS_WINDOWS
+
+#ifdef GEODE_IS_WINDOWS
         if (Mod::get()->getSettingValue<bool>("enable-physics-bypass")) {
             return CCDirector::sharedDirector()->getActualDeltaTime();
         }
-        #endif
-        
+#endif
+
         return original;
     }
 
