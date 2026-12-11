@@ -23,9 +23,15 @@ with substepping; test the settings that suit your setup.
 
 ## Installation
 
-Download the `.geode` file for your platform from the
-[latest release](https://github.com/ProtonTuner/Click-on-frames/releases/latest),
-then install it through Geode.
+Download the combined
+[Windows + Android64 v1.0.2 package](Click-on-Frames-v1.0.2.zip). It includes
+the `.geode` files, install instructions, icon, manifest, and changelog. Install
+only the `.geode` file matching your platform through Geode; the outer `.zip`
+is a container and must be extracted first.
+
+For direct installation without the package, download the matching file:
+[Windows `.geode`](downloads/windows/teto.click-on-frames-windows.geode) or
+[Android64 `.geode`](downloads/android64/teto.click-on-frames-android64.geode).
 
 ## Build verification
 
