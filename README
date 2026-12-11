@@ -6,7 +6,7 @@ A Geode mod for Geometry Dash inspired by **Click Between Frames (CBF)**.
 
 This mod is currently under development and aims to experiment with input precision by registering clicks between visual frames, allowing for more accurate in-game responsiveness.
 
-Keyboard and mouse input use the same immediate game input handler. An optional experimental 60 Hz vertical correction can be enabled for ship and wave movement.
+Keyboard and mouse input use the same immediate game input handler. Experimental high-rate physics simulation substeps full gameplay updates at a selectable 120, 240, or 360 Hz target when the rendered update rate is lower. It is enabled by default at 120 Hz and is paused while Windows Physics Bypass is enabled.
 
 ## 🚧 Project Status
 

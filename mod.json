@@ -18,14 +18,27 @@
             "type": "bool",
             "default": true
         },
-        "enable-60hz-vertical-correction": {
-            "name": "60 Hz Ship/Wave Vertical Correction (Experimental)",
-            "description": "Applies a 1.02 vertical movement correction to ship and wave on 60 Hz frames to reduce upward movement. Optional and experimental.",
+        "enable-high-rate-physics": {
+            "name": "High-Rate Physics Simulation (Experimental)",
+            "description": "Substeps the full gameplay update to reduce low-refresh physics differences. Disabled automatically while Windows Physics Bypass is enabled.",
             "type": "bool",
-            "default": false
+            "default": true
+        },
+        "physics-rate": {
+            "name": "Physics Simulation Rate",
+            "description": "Maximum physics step rate; uses smaller gameplay updates when rendering below this rate.",
+            "type": "int",
+            "default": 120,
+            "min": 120,
+            "max": 360,
+            "control": {
+                "slider": true,
+                "slider-step": 120
+            }
         },
         "enable-physics-bypass": {
             "name": "Enable Physics Bypass (Windows only)",
+            "description": "Uses the actual frame delta. This takes priority over high-rate physics simulation.",
             "type": "bool",
             "default": false
         },
