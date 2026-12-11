@@ -16,14 +16,25 @@ struct InputEvent {
 // Cola global de inputs
 std::queue<InputEvent> inputQueue;
 
-// --- HOOK 1: VSync y Control de FPS ---
+// --- HOOK 1: Custom frame pacing ---
 class $modify(MyCCDirector, CCDirector) {
     void drawScene() {
-        // Si el VSync personalizado está activo, controlamos el framerate
-        if (Mod::get()->getSettingValue<bool>("custom-vsync")) {
-            // Aquí iría la lógica de espera (sleep) para sincronizar con el monitor
-            // Por ahora, un placeholder para que no rompa nada
+        static bool wasCustomPacingEnabled = false;
+        static int appliedTargetFPS = 0;
+
+        auto mod = Mod::get();
+        bool customPacingEnabled = mod->getSettingValue<bool>("custom-vsync");
+        if (customPacingEnabled) {
+            int targetFPS = mod->getSettingValue<int>("target-fps");
+            if (!wasCustomPacingEnabled || targetFPS != appliedTargetFPS) {
+                CCDirector::sharedDirector()->setAnimationInterval(1.0 / targetFPS);
+                appliedTargetFPS = targetFPS;
+            }
+        } else if (wasCustomPacingEnabled) {
+            CCDirector::sharedDirector()->setAnimationInterval(1.0 / 60.0);
+            appliedTargetFPS = 0;
         }
+        wasCustomPacingEnabled = customPacingEnabled;
         CCDirector::drawScene();
     }
 };

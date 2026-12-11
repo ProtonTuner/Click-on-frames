@@ -23,10 +23,18 @@
             "default": false
         },
         "custom-vsync": {
-            "name": "Custom VSync (Experimental)",
-            "description": "Overrides the game's native VSync to reduce input lag.",
+            "name": "Custom Frame Pacing (Experimental)",
+            "description": "Sets the engine frame interval to the target FPS. Disabling restores a 60 FPS interval; monitor or driver VSync is unchanged.",
             "type": "bool",
-            "default": true
+            "default": false
+        },
+        "target-fps": {
+            "name": "Target FPS",
+            "description": "Frame rate used when custom frame pacing is enabled.",
+            "type": "int",
+            "default": 240,
+            "min": 30,
+            "max": 360
         }
     }
 }
