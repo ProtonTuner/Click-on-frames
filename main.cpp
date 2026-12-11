@@ -3,7 +3,6 @@
 #include <Geode/modify/PlayerObject.hpp>
 #include <Geode/modify/CCDirector.hpp>
 #include <queue>
-#include <chrono>
 
 using namespace geode::prelude;
 
@@ -31,15 +30,12 @@ class $modify(MyCCDirector, CCDirector) {
 
 // --- HOOK 2: Captura de Inputs ---
 class $modify(MyGJBaseGameLayer, GJBaseGameLayer) {
-    void queueButton(int button, bool isPush, bool isPlayer2) {
+    void queueButton(int button, bool isPush, bool isPlayer2, double timestamp) {
         if (Mod::get()->getSettingValue<bool>("enable-cbf")) {
-            auto now = std::chrono::high_resolution_clock::now();
-            double currentTime = std::chrono::duration<double>(now.time_since_epoch()).count();
-            
-            inputQueue.push({isPush, button, currentTime});
+            inputQueue.push({isPush, button, timestamp});
             return; 
         }
-        GJBaseGameLayer::queueButton(button, isPush, isPlayer2);
+        GJBaseGameLayer::queueButton(button, isPush, isPlayer2, timestamp);
     }
 
     float getModifiedDelta(float dt) {
