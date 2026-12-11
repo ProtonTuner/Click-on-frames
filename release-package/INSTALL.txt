@@ -1,4 +1,4 @@
-Click on Frames v1.0.1
+Click on Frames v1.0.2
 
 This package contains builds for Windows and Android 64-bit. Install only the
 file that matches your device:
