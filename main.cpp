@@ -10,7 +10,7 @@ using namespace geode::prelude;
 struct InputEvent {
     bool isPush;
     int button;
-    double timestamp; 
+    bool isPlayer1;
 };
 
 // Cola global de inputs
@@ -30,12 +30,12 @@ class $modify(MyCCDirector, CCDirector) {
 
 // --- HOOK 2: Captura de Inputs ---
 class $modify(MyGJBaseGameLayer, GJBaseGameLayer) {
-    void queueButton(int button, bool isPush, bool isPlayer2, double timestamp) {
+    void handleButton(bool isPush, int button, bool isPlayer1) {
         if (Mod::get()->getSettingValue<bool>("enable-cbf")) {
-            inputQueue.push({isPush, button, timestamp});
+            inputQueue.push({isPush, button, isPlayer1});
             return; 
         }
-        GJBaseGameLayer::queueButton(button, isPush, isPlayer2, timestamp);
+        GJBaseGameLayer::handleButton(isPush, button, isPlayer1);
     }
 
     float getModifiedDelta(float dt) {
@@ -54,7 +54,8 @@ class $modify(MyGJBaseGameLayer, GJBaseGameLayer) {
 // --- HOOK 3: Inyección en la Física ---
 class $modify(MyPlayerObject, PlayerObject) {
     void update(float dt) {
-        if (Mod::get()->getSettingValue<bool>("enable-cbf") && !inputQueue.empty()) {
+        if (Mod::get()->getSettingValue<bool>("enable-cbf") && !inputQueue.empty() &&
+            inputQueue.front().isPlayer1 == this->isPlayer1()) {
             InputEvent ev = inputQueue.front();
             inputQueue.pop();
             
