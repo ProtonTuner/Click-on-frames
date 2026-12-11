@@ -3,6 +3,7 @@ on: [push, workflow_dispatch]
 jobs:
   build:
     strategy:
+      fail-fast: false
       matrix:
         config:
           - name: Windows
@@ -17,3 +18,4 @@ jobs:
         with:
           combine: true
           target: ${{ matrix.config.target }}
+          android-ndk-version: "27.0.12077973"
