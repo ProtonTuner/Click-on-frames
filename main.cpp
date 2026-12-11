@@ -1,7 +1,7 @@
 #include <Geode/Geode.hpp>
 #include <Geode/modify/GJBaseGameLayer.hpp>
-#include <Geode/modify/PlayerObject.hpp>
 #include <Geode/modify/CCDirector.hpp>
+#include <algorithm>
 #include <cmath>
 #include <cstdint>
 #include <deque>
@@ -115,7 +115,6 @@ void clearInputDebugState(GJBaseGameLayer* layer) {
 }
 }
 
-// --- HOOK 1: Custom frame pacing ---
 class $modify(MyCCDirector, CCDirector) {
     void drawScene() {
         static bool wasCustomPacingEnabled = false;
@@ -149,7 +148,6 @@ class $modify(MyCCDirector, CCDirector) {
     }
 };
 
-// --- HOOK 2: Captura de Inputs ---
 class $modify(MyGJBaseGameLayer, GJBaseGameLayer) {
     void update(float dt) {
         auto mod = Mod::get();
@@ -179,15 +177,11 @@ class $modify(MyGJBaseGameLayer, GJBaseGameLayer) {
             return;
         }
 
-        int targetRate = mod->getSettingValue<int>("physics-rate");
-        float scaledDelta = dt * targetRate;
-        int substeps = static_cast<int>(std::ceil(scaledDelta - 0.01f));
+        int targetRate = std::max(30, mod->getSettingValue<int>("physics-rate"));
+        double scaledDelta = static_cast<double>(dt) * targetRate;
+        int substeps = static_cast<int>(std::ceil(scaledDelta - 1e-4));
         int maxSubsteps = targetRate / 30;
-        if (substeps < 1) {
-            substeps = 1;
-        } else if (substeps > maxSubsteps) {
-            substeps = maxSubsteps;
-        }
+        substeps = std::clamp(substeps, 1, maxSubsteps);
 
         float substepDelta = dt / substeps;
         for (int step = 0; step < substeps; ++step) {
@@ -216,18 +210,18 @@ class $modify(MyGJBaseGameLayer, GJBaseGameLayer) {
 
     float getModifiedDelta(float dt) {
         float original = GJBaseGameLayer::getModifiedDelta(dt);
-        
-        #ifdef GEODE_IS_WINDOWS
+
+#ifdef GEODE_IS_WINDOWS
         if (Mod::get()->getSettingValue<bool>("enable-physics-bypass")) {
             return CCDirector::sharedDirector()->getActualDeltaTime();
         }
-        #endif
-        
+#endif
+
         return original;
     }
 
     void onExit() {
-        inputDebugStates.erase(this);
+        clearInputDebugState(this);
         GJBaseGameLayer::onExit();
     }
 };
