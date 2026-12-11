@@ -14,9 +14,15 @@
     "settings": {
         "enable-cbf": {
             "name": "Enable Click on Frames",
-            "description": "Applies button state as soon as the game input handler receives it, avoiding an extra player-update delay.",
+            "description": "Applies keyboard and mouse button state as soon as the game input handler receives it, avoiding an extra player-update delay.",
             "type": "bool",
             "default": true
+        },
+        "enable-60hz-vertical-correction": {
+            "name": "60 Hz Ship/Wave Vertical Correction (Experimental)",
+            "description": "Applies a 1.02 vertical movement correction to ship and wave on 60 Hz frames to reduce upward movement. Optional and experimental.",
+            "type": "bool",
+            "default": false
         },
         "enable-physics-bypass": {
             "name": "Enable Physics Bypass (Windows only)",

@@ -1,8 +1,12 @@
+![Click on Frames icon](logo.png)
+
 # Click on Frames
 
 A Geode mod for Geometry Dash inspired by **Click Between Frames (CBF)**.
 
 This mod is currently under development and aims to experiment with input precision by registering clicks between visual frames, allowing for more accurate in-game responsiveness.
+
+Keyboard and mouse input use the same immediate game input handler. An optional experimental 60 Hz vertical correction can be enabled for ship and wave movement.
 
 ## 🚧 Project Status
 

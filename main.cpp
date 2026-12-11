@@ -68,3 +68,27 @@ class $modify(MyGJBaseGameLayer, GJBaseGameLayer) {
         return original;
     }
 };
+
+class $modify(MyPlayerObject, PlayerObject) {
+    void update(float dt) {
+        constexpr float correction = 1.02f;
+        bool correctionEnabled =
+            Mod::get()->getSettingValue<bool>("enable-60hz-vertical-correction");
+        bool isSixtyHzFrame = dt >= 0.015f && dt <= 0.0185f;
+
+        if (!correctionEnabled || !isSixtyHzFrame || (!m_isShip && !m_isDart)) {
+            PlayerObject::update(dt);
+            return;
+        }
+
+        float previousY = getPositionY();
+        PlayerObject::update(dt);
+
+        float verticalDelta = getPositionY() - previousY;
+        if (verticalDelta > 0.0f) {
+            setPositionY(previousY + verticalDelta / correction);
+        } else if (verticalDelta < 0.0f) {
+            setPositionY(previousY + verticalDelta * correction);
+        }
+    }
+};
