@@ -26,7 +26,12 @@ with substepping; test the settings that suit your setup.
 Download the combined
 [Windows + Android64 v1.0.1 package](Click-on-Frames-v1.0.1.zip). It includes
 the `.geode` files, install instructions, icon, manifest, and changelog. Install
-only the `.geode` file matching your platform through Geode.
+only the `.geode` file matching your platform through Geode; the outer `.zip`
+is a container and must be extracted first.
+
+For direct installation without the package, download the matching file:
+[Windows `.geode`](downloads/windows/teto.click-on-frames.geode) or
+[Android64 `.geode`](downloads/android64/teto.click-on-frames.geode).
 
 ## Build verification
 

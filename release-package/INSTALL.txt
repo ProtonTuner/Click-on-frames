@@ -6,7 +6,8 @@ file that matches your device:
 - Windows: windows/teto.click-on-frames.geode
 - Android 64-bit: android64/teto.click-on-frames.geode
 
-Install the selected .geode file using Geode's mod installer, or copy it to
+Extract this outer .zip first; do not select the .zip itself in Geode. Install
+the selected .geode file using Geode's mod installer, or copy it to
 the Geometry Dash Geode mods folder. Do not install both platform builds on
 the same device.
 
