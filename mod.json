@@ -10,10 +10,11 @@
     "name": "Click on Frames",
     "version": "v0.1.1-alpha",
     "developer": "TuNombre",
-    "description": "Input precision between frames. Includes custom VSync and Physics Bypass.",
+    "description": "Input precision between frames with optional VSync and frame pacing controls.",
     "settings": {
         "enable-cbf": {
             "name": "Enable Click on Frames",
+            "description": "Applies button state as soon as the game input handler receives it, avoiding an extra player-update delay.",
             "type": "bool",
             "default": true
         },
@@ -28,9 +29,15 @@
             "type": "bool",
             "default": false
         },
+        "enable-vsync": {
+            "name": "Enable VSync",
+            "description": "Synchronizes presentation to the display to reduce tearing. Supported on Windows and macOS; mobile VSync is managed by the operating system.",
+            "type": "bool",
+            "default": true
+        },
         "target-fps": {
             "name": "Target FPS",
-            "description": "Frame rate used when custom frame pacing is enabled.",
+            "description": "Frame rate used when custom frame pacing is enabled; VSync may cap the effective rate to the display refresh.",
             "type": "int",
             "default": 240,
             "min": 30,

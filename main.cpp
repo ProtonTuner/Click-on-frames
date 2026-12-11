@@ -2,19 +2,8 @@
 #include <Geode/modify/GJBaseGameLayer.hpp>
 #include <Geode/modify/PlayerObject.hpp>
 #include <Geode/modify/CCDirector.hpp>
-#include <queue>
 
 using namespace geode::prelude;
-
-// Estructura para guardar el clic
-struct InputEvent {
-    bool isPush;
-    int button;
-    bool isPlayer1;
-};
-
-// Cola global de inputs
-std::queue<InputEvent> inputQueue;
 
 // --- HOOK 1: Custom frame pacing ---
 class $modify(MyCCDirector, CCDirector) {
@@ -23,6 +12,17 @@ class $modify(MyCCDirector, CCDirector) {
         static int appliedTargetFPS = 0;
 
         auto mod = Mod::get();
+#if defined(GEODE_IS_WINDOWS) || defined(GEODE_IS_MACOS)
+        static bool hasAppliedVSync = false;
+        static bool appliedVSync = false;
+        bool vsyncEnabled = mod->getSettingValue<bool>("enable-vsync");
+        if (!hasAppliedVSync || vsyncEnabled != appliedVSync) {
+            PlatformToolbox::toggleVerticalSync(vsyncEnabled);
+            appliedVSync = vsyncEnabled;
+            hasAppliedVSync = true;
+        }
+#endif
+
         bool customPacingEnabled = mod->getSettingValue<bool>("custom-vsync");
         if (customPacingEnabled) {
             int targetFPS = mod->getSettingValue<int>("target-fps");
@@ -43,8 +43,15 @@ class $modify(MyCCDirector, CCDirector) {
 class $modify(MyGJBaseGameLayer, GJBaseGameLayer) {
     void handleButton(bool isPush, int button, bool isPlayer1) {
         if (Mod::get()->getSettingValue<bool>("enable-cbf")) {
-            inputQueue.push({isPush, button, isPlayer1});
-            return; 
+            auto* player = isPlayer1 ? m_player1 : m_player2;
+            if (player) {
+                if (isPush) {
+                    player->pushButton(static_cast<PlayerButton>(button));
+                } else {
+                    player->releaseButton(static_cast<PlayerButton>(button));
+                }
+                return;
+            }
         }
         GJBaseGameLayer::handleButton(isPush, button, isPlayer1);
     }
@@ -59,23 +66,5 @@ class $modify(MyGJBaseGameLayer, GJBaseGameLayer) {
         #endif
         
         return original;
-    }
-};
-
-// --- HOOK 3: Inyección en la Física ---
-class $modify(MyPlayerObject, PlayerObject) {
-    void update(float dt) {
-        if (Mod::get()->getSettingValue<bool>("enable-cbf") && !inputQueue.empty() &&
-            inputQueue.front().isPlayer1 == this->isPlayer1()) {
-            InputEvent ev = inputQueue.front();
-            inputQueue.pop();
-            
-            if (ev.isPush) {
-                this->pushButton((PlayerButton)ev.button);
-            } else {
-                this->releaseButton((PlayerButton)ev.button);
-            }
-        }
-        PlayerObject::update(dt);
     }
 };
