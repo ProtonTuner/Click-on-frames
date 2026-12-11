@@ -8,7 +8,7 @@
     },
     "id": "teto.click-on-frames",
     "name": "Click on Frames",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "developer": "Teto",
     "description": "Sharper Geometry Dash input, high-rate physics, VSync, frame pacing, and input debugging.",
     "details": "Click on Frames applies keyboard and mouse button changes directly when Geometry Dash handles them, avoiding an extra player-update delay.\n\n## Physics\nHigh-rate simulation splits gameplay updates into 120, 240, or 360 Hz steps. At 60 Hz rendering, these settings use two, four, or six physics updates per frame. Disable high-rate simulation to use the game's native update behavior. On Windows, Physics Bypass takes priority over high-rate simulation.\n\n## VSync and frame pacing\nVSync is supported on Windows and macOS; mobile display synchronization is managed by the operating system. Custom frame pacing sets the engine's frame interval and is separate from display VSync.\n\n## Input Dev Mode\nThe in-game overlay shows the physics frame number, held logical button IDs for both players, and the latest eight press/release events. It reports game button IDs rather than raw keyboard keys or mouse device details.",

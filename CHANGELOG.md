@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.2
+
+- Repackage the Windows and Android64 builds with platform-specific download names.
+- Clarify installation: extract the ZIP and install only the `.geode` file for your platform.
+
 ## 1.0.1
 
 - Add a detailed in-game description of the input, physics, VSync, and developer overlay features.
